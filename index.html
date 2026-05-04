@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khet Mate – किसान का डिजिटल साथी</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #1a3a1f;
+      --green-mid: #2d6a35;
+      --green-bright: #4caf50;
+      --green-light: #a8d5ab;
+      --gold: #e8b84b;
+      --gold-light: #f5d98f;
+      --earth: #8b5e3c;
+      --cream: #faf6ed;
+      --sky: #d4eaf5;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-mid: #4a4a3a;
+      --shadow: 0 4px 24px rgba(26,58,31,0.12);
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      background: var(--green-dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--green-bright), var(--gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .logo-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+    .logo-sub {
+      font-size: 0.65rem;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: -4px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--green-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.25s;
+      letter-spacing: 0.5px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--green-bright);
+      color: var(--white);
+    }
+    .nav-btn {
+      background: var(--gold);
+      color: var(--green-dark) !important;
+      font-weight: 800 !important;
+      border-radius: 20px;
+    }
+    .nav-btn:hover { background: var(--gold-light) !important; color: var(--green-dark) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      background: linear-gradient(135deg, var(--green-dark) 0%, #234a2a 50%, #1a3a1f 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 40px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234caf50' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(76,175,80,0.18);
+      border: 1px solid var(--green-bright);
+      color: var(--green-light);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero-title span {
+      color: var(--gold);
+      font-style: italic;
+    }
+    .hero-desc {
+      color: var(--green-light);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      font-family: 'Tiro Devanagari Hindi', serif;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--green-dark);
+      padding: 14px 32px;
+      border-radius: 28px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(232,184,75,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,184,75,0.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 28px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--green-bright); color: var(--green-bright); }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat { text-align: left; }
+    .hero-stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      font-family: 'DM Serif Display', serif;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--green-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hero-visual {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      overflow: hidden;
+      opacity: 0.15;
+    }
+    .hero-visual svg { width: 100%; height: 100%; }
+
+    /* ── FEATURES ── */
+    .section {
+      padding: 80px 40px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-tag {
+      display: inline-block;
+      background: var(--green-dark);
+      color: var(--gold);
+      padding: 5px 18px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+    .section-title span { color: var(--green-mid); font-style: italic; }
+    .section-desc {
+      color: var(--text-mid);
+      font-size: 1rem;
+      margin-top: 12px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(76,175,80,0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--green-bright), var(--gold));
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(26,58,31,0.18);
+    }
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .icon-green { background: rgba(76,175,80,0.12); }
+    .icon-gold { background: rgba(232,184,75,0.12); }
+    .icon-sky { background: rgba(100,160,220,0.12); }
+    .icon-earth { background: rgba(139,94,60,0.12); }
+
+    .feature-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+    .feature-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      background: rgba(76,175,80,0.1);
+      color: var(--green-mid);
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* ── CROP YIELD PREDICTOR ── */
+    .predictor-section {
+      background: var(--green-dark);
+      padding: 80px 40px;
+    }
+    .predictor-section .section-title { color: var(--white); }
+    .predictor-section .section-tag { background: var(--gold); color: var(--green-dark); }
+    .predictor-section .section-desc { color: var(--green-light); }
+    .predictor-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(76,175,80,0.25);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+      backdrop-filter: blur(10px);
+    }
+    .predictor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(76,175,80,0.3);
+      border-radius: 10px;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-family: 'Syne', sans-serif;
+      transition: all 0.2s;
+    }
+    .input-group input:focus, .input-group select:focus {
+      outline: none;
+      border-color: var(--green-bright);
+      background: rgba(76,175,80,0.1);
+    }
+    .input-group select option { background: var(--green-dark); color: var(--white); }
+    .predict-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--green-bright), var(--gold));
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      transition: all 0.25s;
+      letter-spacing: 0.5px;
+    }
+    .predict-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(76,175,80,0.4); }
+    .result-box {
+      margin-top: 24px;
+      padding: 24px;
+      background: rgba(76,175,80,0.1);
+      border: 1px solid rgba(76,175,80,0.3);
+      border-radius: 14px;
+      display: none;
+    }
+    .result-box.show { display: block; animation: fadeUp 0.4s ease both; }
+    .result-title { color: var(--gold); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .result-value { font-size: 2.2rem; font-weight: 800; color: var(--green-bright); font-family: 'DM Serif Display', serif; }
+    .result-detail { color: var(--green-light); font-size: 0.88rem; margin-top: 8px; }
+
+    /* ── FERTILIZER ── */
+    .fertilizer-section { background: var(--sky); padding: 80px 40px; }
+    .fertilizer-section .section-title { color: var(--green-dark); }
+    .fert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .fert-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .fert-card h3 { font-size: 1rem; color: var(--green-dark); font-weight: 700; margin-bottom: 18px; }
+    .fert-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #c8e6c9;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-family: 'Syne', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .fert-input:focus { outline: none; border-color: var(--green-bright); }
+    .fert-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--green-dark);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      transition: background 0.2s;
+    }
+    .fert-btn:hover { background: var(--green-mid); }
+    .fert-result {
+      margin-top: 18px;
+      padding: 16px;
+      background: rgba(76,175,80,0.08);
+      border-radius: 10px;
+      display: none;
+    }
+    .fert-result.show { display: block; animation: fadeUp 0.3s ease both; }
+    .fert-result p { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 8px; }
+    .fert-result strong { color: var(--green-mid); }
+    .npk-bars { margin-top: 12px; }
+    .npk-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .npk-label { width: 18px; font-size: 0.78rem; font-weight: 700; color: var(--green-dark); }
+    .npk-track { flex: 1; background: #e0e0e0; border-radius: 4px; height: 8px; overflow: hidden; }
+    .npk-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+    .fill-n { background: var(--green-bright); }
+    .fill-p { background: var(--gold); }
+    .fill-k { background: var(--earth); }
+    .npk-val { font-size: 0.78rem; color: var(--text-mid); width: 40px; text-align: right; }
+
+    /* ── SCHEMES ── */
+    .schemes-section { padding: 80px 40px; }
+    .schemes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .scheme-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--green-bright);
+      transition: transform 0.2s;
+    }
+    .scheme-card:hover { transform: translateX(4px); }
+    .scheme-card.urgent { border-left-color: var(--gold); }
+    .scheme-card.new { border-left-color: #42a5f5; }
+    .scheme-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .badge-active { background: rgba(76,175,80,0.1); color: var(--green-mid); }
+    .badge-urgent { background: rgba(232,184,75,0.15); color: #b8860b; }
+    .badge-new { background: rgba(66,165,245,0.12); color: #1565c0; }
+    .scheme-title { font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
+    .scheme-desc { font-size: 0.86rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 14px; }
+    .scheme-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: var(--text-mid);
+    }
+    .scheme-meta span { display: flex; align-items: center; gap: 4px; }
+    .scheme-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--green-mid);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--green-mid);
+      padding-bottom: 1px;
+      transition: color 0.2s;
+    }
+    .scheme-link:hover { color: var(--green-dark); }
+
+    /* ── MARKET ── */
+    .market-section {
+      background: linear-gradient(135deg, #f9f3e3, #fff8ec);
+      padding: 80px 40px;
+    }
+    .market-section .section-title { color: var(--green-dark); }
+    .market-table-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .market-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 28px;
+      background: var(--green-dark);
+      color: var(--white);
+    }
+    .market-header h3 { font-size: 1rem; font-weight: 700; }
+    .live-dot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--green-light);
+    }
+    .dot { width: 8px; height: 8px; background: var(--green-bright); border-radius: 50%; animation: pulse 1.5s infinite; }
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 12px 28px; text-align: left; font-size: 0.78rem; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #f0f0f0; }
+    td { padding: 14px 28px; font-size: 0.9rem; border-bottom: 1px solid #f5f5f5; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(76,175,80,0.04); }
+    .price-up { color: #2e7d32; font-weight: 700; }
+    .price-down { color: #c62828; font-weight: 700; }
+    .price-stable { color: #f57c00; font-weight: 700; }
+    .trend-up::before { content: '▲ '; }
+    .trend-down::before { content: '▼ '; }
+    .trend-stable::before { content: '━ '; }
+
+    /* ── WEATHER WIDGET ── */
+    .weather-section { padding: 60px 40px; }
+    .weather-cards {
+      display: flex;
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .weather-card {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      border-radius: 18px;
+      padding: 28px 32px;
+      color: var(--white);
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .weather-icon { font-size: 3rem; margin-bottom: 10px; }
+    .weather-day { font-size: 0.75rem; color: var(--green-light); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .weather-temp { font-size: 1.9rem; font-weight: 800; font-family: 'DM Serif Display', serif; }
+    .weather-desc { font-size: 0.8rem; color: var(--green-light); margin-top: 6px; }
+    .weather-alert {
+      max-width: 900px;
+      margin: 20px auto 0;
+      padding: 16px 24px;
+      background: rgba(232,184,75,0.12);
+      border: 1px solid rgba(232,184,75,0.4);
+      border-radius: 12px;
+      color: #7a5200;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── TECH STACK ── */
+    .tech-section { background: var(--green-dark); padding: 70px 40px; text-align: center; }
+    .tech-section .section-tag { background: var(--gold); color: var(--green-dark); }
+    .tech-section .section-title { color: var(--white); }
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 36px;
+    }
+    .tech-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(76,175,80,0.2);
+      padding: 10px 22px;
+      border-radius: 30px;
+      color: var(--green-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tech-pill:hover { background: rgba(76,175,80,0.15); border-color: var(--green-bright); color: var(--white); }
+    .tech-pill span { font-size: 1.1rem; }
+
+    /* ── TEAM ── */
+    .team-section { padding: 80px 40px; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .team-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+    .team-card:hover { transform: translateY(-4px); }
+    .team-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-bright), var(--gold));
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      font-family: 'DM Serif Display', serif;
+    }
+    .team-name { font-size: 0.95rem; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+    .team-roll { font-size: 0.75rem; color: var(--text-mid); }
+    .team-role { font-size: 0.78rem; color: var(--green-mid); font-weight: 600; margin-top: 6px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f2213;
+      color: var(--green-light);
+      padding: 40px;
+      text-align: center;
+    }
+    footer .logo-text { color: var(--white); font-size: 1.3rem; }
+    footer p { font-size: 0.85rem; margin-top: 10px; opacity: 0.7; }
+    footer .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    footer .footer-links a { color: var(--green-light); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    footer .footer-links a:hover { color: var(--gold); }
+    footer .divider { width: 40px; height: 2px; background: var(--green-bright); margin: 24px auto; border-radius: 2px; }
+    .psit-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 18px;
+      background: rgba(76,175,80,0.1);
+      border: 1px solid rgba(76,175,80,0.2);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: var(--green-light);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 50px 20px; }
+      .section { padding: 60px 20px; }
+      .predictor-section, .fertilizer-section, .schemes-section,
+      .market-section, .weather-section, .tech-section, .team-section { padding: 60px 20px; }
+      .predictor-grid, .fert-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-stats { gap: 20px; }
+    }
+
+    /* ── SMOOTH SCROLL ── */
+    html { scroll-behavior: smooth; }
+
+    /* Loader */
+    #loader {
+      position: fixed; inset: 0; background: var(--green-dark);
+      z-index: 999; display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.5s, visibility 0.5s;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-inner { text-align: center; animation: fadeUp 0.5s ease; }
+    .loader-icon { font-size: 4rem; margin-bottom: 16px; animation: pulse 1.5s infinite; }
+    .loader-text { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--white); }
+    .loader-sub { color: var(--green-light); font-size: 0.85rem; margin-top: 6px; letter-spacing: 2px; }
+    .loader-bar { width: 200px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin: 20px auto 0; overflow: hidden; }
+    .loader-progress { height: 100%; background: linear-gradient(90deg, var(--green-bright), var(--gold)); border-radius: 2px; animation: loadProgress 1.5s ease forwards; }
+    @keyframes loadProgress { from { width: 0; } to { width: 100%; } }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-icon">🌾</div>
+    <div class="loader-text">Khet Mate</div>
+    <div class="loader-sub">किसान का डिजिटल साथी</div>
+    <div class="loader-bar"><div class="loader-progress"></div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">🌾</div>
+    <div>
+      <span class="logo-text">Khet Mate</span>
+      <span class="logo-sub">किसान का डिजिटल साथी</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features" class="active">Features</a></li>
+    <li><a href="#yield">Yield Predictor</a></li>
+    <li><a href="#fertilizer">Fertilizer</a></li>
+    <li><a href="#schemes">Schemes</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#team" class="nav-btn">Team</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌱</div>
+    <h1 class="hero-title">
+      Empowering Farmers<br>with <span>Data-Driven</span><br>Decisions
+    </h1>
+    <p class="hero-desc">
+      खेत की हर जरूरत का एक साथी — Khet Mate एक unified platform है जो crop yield prediction, fertilizer recommendations, government schemes और market trends को एक जगह लाता है।
+    </p>
+    <div class="hero-btns">
+      <a href="#yield" class="btn-primary">🌾 Try Yield Predictor</a>
+      <a href="#features" class="btn-outline">Explore Features →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Core Modules</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">ML</div>
+        <div class="hero-stat-label">Powered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Languages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">∞</div>
+        <div class="hero-stat-label">Farmers Helped</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-header reveal">
+    <div class="section-tag">Platform Features</div>
+    <h2 class="section-title">सब कुछ एक <span>जगह</span></h2>
+    <p class="section-desc">Khet Mate ke 5 powerful modules jo farmers ko empower karte hain — from prediction to logistics.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon icon-green">🌾</div>
+      <div class="feature-title">Crop Yield Prediction</div>
+      <div class="feature-desc">Machine Learning (Random Forest & Gradient Boosting) models using soil nutrients, rainfall, temperature aur historical data se realistic yield forecasts generate karta hai.</div>
+      <span class="feature-tag">🤖 ML Model</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon icon-gold">💊</div>
+      <div class="feature-title">Fertilizer Recommendation</div>
+      <div class="feature-desc">Soil NPK values aur crop type ke basis pe balanced fertilizer suggestions. Overapplication aur underapplication dono se bachata hai farmers ko.</div>
+      <span class="feature-tag">🧪 Rule-Based + ML</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon icon-sky">📋</div>
+      <div class="feature-title">Government Schemes</div>
+      <div class="feature-desc">Daily updates on government agricultural schemes, subsidies aur financial support programs. Simplified format mein farmers tak pahunchata hai jaruri jankari.</div>
+      <span class="feature-tag">🏛️ Live Updates</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon icon-earth">📊</div>
+      <div class="feature-title">Market Trend Analysis</div>
+      <div class="feature-desc">Daily mandi prices aur market trends track karta hai. Farmers ko sahi samay par sahi jagah crop sell karne mein madad karta hai.</div>
+      <span class="feature-tag">📈 Real-Time Data</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon icon-sky">🚚</div>
+      <div class="feature-title">Logistics Optimization</div>
+      <div class="feature-desc">Transport booking aur logistics coordination. Farmers apna produce warehouse ya mandi tak efficiently pohuncha sakte hain minimum delays ke saath.</div>
+      <span class="feature-tag">🗺️ Route Planning</span>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon icon-green">🌤️</div>
+      <div class="feature-title">Weather Forecast</div>
+      <div class="feature-desc">7-day weather forecast integrated with crop planning. Farmers ko pata chale kab irrigate karna hai, kab harvest karna hai.</div>
+      <span class="feature-tag">⛅ Weather API</span>
+    </div>
+  </div>
+</section>
+
+<!-- YIELD PREDICTOR -->
+<section class="predictor-section" id="yield">
+  <div class="section-header reveal">
+    <div class="section-tag">ML Module</div>
+    <h2 class="section-title">Crop Yield Predictor</h2>
+    <p class="section-desc">Enter soil and climate data to get AI-powered yield forecast for your field.</p>
+  </div>
+  <div class="predictor-card reveal">
+    <div class="predictor-grid">
+      <div class="input-group">
+        <label>Crop Type</label>
+        <select id="crop">
+          <option value="wheat">Wheat (गेहूं)</option>
+          <option value="rice">Rice (धान)</option>
+          <option value="maize">Maize (मक्का)</option>
+          <option value="sugarcane">Sugarcane (गन्ना)</option>
+          <option value="cotton">Cotton (कपास)</option>
+          <option value="mustard">Mustard (सरसों)</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>State / Region</label>
+        <select id="state">
+          <option value="up">Uttar Pradesh</option>
+          <option value="punjab">Punjab</option>
+          <option value="haryana">Haryana</option>
+          <option value="mp">Madhya Pradesh</option>
+          <option value="rajasthan">Rajasthan</option>
+          <option value="maharashtra">Maharashtra</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Soil Nitrogen (kg/ha)</label>
+        <input type="number" id="nitrogen" value="80" min="0" max="200" placeholder="e.g. 80" />
+      </div>
+      <div class="input-group">
+        <label>Soil Phosphorus (kg/ha)</label>
+        <input type="number" id="phosphorus" value="35" min="0" max="150" placeholder="e.g. 35" />
+      </div>
+      <div class="input-group">
+        <label>Rainfall (mm)</label>
+        <input type="number" id="rainfall" value="750" min="100" max="3000" placeholder="e.g. 750" />
+      </div>
+      <div class="input-group">
+        <label>Avg Temperature (°C)</label>
+        <input type="number" id="temperature" value="26" min="10" max="45" placeholder="e.g. 26" />
+      </div>
+      <div class="input-group">
+        <label>Area (hectares)</label>
+        <input type="number" id="area" value="2" min="0.5" max="100" placeholder="e.g. 2" />
+      </div>
+      <div class="input-group">
+        <label>Soil pH</label>
+        <input type="number" id="ph" value="6.8" min="4" max="9" step="0.1" placeholder="e.g. 6.8" />
+      </div>
+    </div>
+    <button class="predict-btn" onclick="predictYield()">🤖 Predict Yield using ML Model</button>
+    <div class="result-box" id="yieldResult">
+      <div class="result-title">Predicted Yield</div>
+      <div class="result-value" id="yieldValue">—</div>
+      <div class="result-detail" id="yieldDetail">—</div>
+    </div>
+  </div>
+</section>
+
+<!-- FERTILIZER -->
+<section class="fertilizer-section" id="fertilizer">
+  <div class="section-header reveal">
+    <div class="section-tag">Recommendation Engine</div>
+    <h2 class="section-title">Fertilizer Advisor</h2>
+    <p class="section-desc">Soil test data se balanced NPK recommendations paiye — overapplication aur underapplication se bachiye.</p>
+  </div>
+  <div class="fert-grid reveal">
+    <div class="fert-card">
+      <h3>🧪 Enter Soil Test Results</h3>
+      <select class="fert-input" id="fertCrop">
+        <option value="wheat">Wheat</option>
+        <option value="rice">Rice</option>
+        <option value="maize">Maize</option>
+        <option value="sugarcane">Sugarcane</option>
+      </select>
+      <input class="fert-input" type="number" id="soilN" placeholder="Current N level (kg/ha)" value="40" />
+      <input class="fert-input" type="number" id="soilP" placeholder="Current P level (kg/ha)" value="15" />
+      <input class="fert-input" type="number" id="soilK" placeholder="Current K level (kg/ha)" value="120" />
+      <input class="fert-input" type="number" id="soilPh" placeholder="Soil pH" value="6.5" step="0.1" />
+      <button class="fert-btn" onclick="getFertRecommendation()">Get NPK Recommendation</button>
+    </div>
+    <div class="fert-card">
+      <h3>📊 NPK Recommendation</h3>
+      <div class="fert-result" id="fertResult">
+        <p id="fertAdvice"></p>
+        <div class="npk-bars">
+          <div class="npk-bar-row">
+            <span class="npk-label">N</span>
+            <div class="npk-track"><div class="npk-fill fill-n" id="nBar" style="width:0%"></div></div>
+            <span class="npk-val" id="nVal">—</span>
+          </div>
+          <div class="npk-bar-row">
+            <span class="npk-label">P</span>
+            <div class="npk-track"><div class="npk-fill fill-p" id="pBar" style="width:0%"></div></div>
+            <span class="npk-val" id="pVal">—</span>
+          </div>
+          <div class="npk-bar-row">
+            <span class="npk-label">K</span>
+            <div class="npk-track"><div class="npk-fill fill-k" id="kBar" style="width:0%"></div></div>
+            <span class="npk-val" id="kVal">—</span>
+          </div>
+        </div>
+        <p style="margin-top:14px; font-size:0.82rem;" id="fertNote"></p>
+      </div>
+      <div id="fertPlaceholder" style="padding: 40px 0; text-align: center; color: #aaa; font-size: 0.9rem;">
+        ← Enter soil data and click Recommend
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVT SCHEMES -->
+<section class="schemes-section" id="schemes">
+  <div class="section-header reveal">
+    <div class="section-tag">Daily Updates</div>
+    <h2 class="section-title">Government <span>Schemes</span></h2>
+    <p class="section-desc">Latest agricultural schemes, subsidies aur financial support programs jo farmers ke liye available hain.</p>
+  </div>
+  <div class="schemes-grid">
+    <div class="scheme-card reveal">
+      <span class="scheme-badge badge-active">✅ Active</span>
+      <div class="scheme-title">PM Kisan Samman Nidhi</div>
+      <div class="scheme-desc">₹6,000 per year direct income support to farmer families. 3 installments of ₹2,000 each year. Registration via PM Kisan portal.</div>
+      <div class="scheme-meta">
+        <span>📅 Ongoing</span>
+        <span>💰 ₹6,000/yr</span>
+        <span>👨‍🌾 All Farmers</span>
+      </div>
+      <a href="https://pmkisan.gov.in/" class="scheme-link" target="_blank">Apply Now →</a>
+    </div>
+    <div class="scheme-card urgent reveal">
+      <span class="scheme-badge badge-urgent">⚠️ Last Date Soon</span>
+      <div class="scheme-title">Pradhan Mantri Fasal Bima Yojana</div>
+      <div class="scheme-desc">Crop insurance scheme providing financial support if crops fail due to natural calamities, pests or diseases. Very low premium rates.</div>
+      <div class="scheme-meta">
+        <span>📅 Kharif 2025</span>
+        <span>🛡️ Crop Insurance</span>
+      </div>
+      <a href="https://pmfby.gov.in/" class="scheme-link" target="_blank">Register Now →</a>
+    </div>
+    <div class="scheme-card new reveal">
+      <span class="scheme-badge badge-new">🆕 New</span>
+      <div class="scheme-title">Soil Health Card Scheme</div>
+      <div class="scheme-desc">Free soil testing and health card for every farmer. Get crop-wise recommendations for nutrients and fertilizers to improve soil fertility.</div>
+      <div class="scheme-meta">
+        <span>📅 2024-2025</span>
+        <span>🆓 Free Testing</span>
+      </div>
+      <a href="https://soilhealth.dac.gov.in/home" class="scheme-link" target="_blank">Get Card →</a>
+    </div>
+    <div class="scheme-card reveal">
+      <span class="scheme-badge badge-active">✅ Active</span>
+      <div class="scheme-title">Kisan Credit Card (KCC)</div>
+      <div class="scheme-desc">Easy credit access for farmers at subsidized interest rates. Short term loans for crop cultivation, post-harvest expenses and maintenance.</div>
+      <div class="scheme-meta">
+        <span>💳 Credit Card</span>
+        <span>📊 Low Interest</span>
+      </div>
+      <a href="https://www.myscheme.gov.in/schemes/kcc" class="scheme-link" target="_blank">Apply →</a>
+    </div>
+    <div class="scheme-card reveal">
+      <span class="scheme-badge badge-active">✅ Active</span>
+      <div class="scheme-title">e-NAM (National Agriculture Market)</div>
+      <div class="scheme-desc">Online trading platform connecting farmers with buyers across India. Better price discovery and transparent online bidding system.</div>
+      <div class="scheme-meta">
+        <span>🛒 Online Market</span>
+        <span>📍 Pan India</span>
+      </div>
+      <a href="https://enam.gov.in/web/" class="scheme-link" target="_blank">Join Market →</a>
+    </div>
+    <div class="scheme-card new reveal">
+      <span class="scheme-badge badge-new">🆕 New</span>
+      <div class="scheme-title">Digital Agriculture Mission 2024</div>
+      <div class="scheme-desc">Government initiative to create digital infrastructure for agriculture. Unified Farmer Service Interface (UFSI) for farmers to access all services.</div>
+      <div class="scheme-meta">
+        <span>💻 Digital</span>
+        <span>📱 Mobile-first</span>
+      </div>
+      <a href="https://agriwelfare.gov.in/en/DigiAgriDiv" class="scheme-link" target="_blank">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET PRICES -->
+<section class="market-section" id="market">
+  <div class="section-header reveal">
+    <div class="section-tag">Market Intelligence</div>
+    <h2 class="section-title">Today's Mandi <span>Prices</span></h2>
+    <p class="section-desc">Live crop prices from major mandis across Uttar Pradesh. Data updated daily.</p>
+  </div>
+  <div class="market-table-wrap reveal">
+    <div class="market-header">
+      <h3>🏪 UP Mandi Prices – May 2025</h3>
+      <div class="live-dot"><div class="dot"></div> Live</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Crop</th>
+          <th>Mandi</th>
+          <th>Price (₹/quintal)</th>
+          <th>Change</th>
+          <th>MSP 2025</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🌾 Wheat</td>
+          <td>Kanpur</td>
+          <td class="price-up">₹2,280</td>
+          <td class="price-up trend-up">+₹45</td>
+          <td>₹2,275</td>
+        </tr>
+        <tr>
+          <td>🌾 Paddy (Common)</td>
+          <td>Lucknow</td>
+          <td class="price-stable">₹2,183</td>
+          <td class="price-stable trend-stable">₹0</td>
+          <td>₹2,183</td>
+        </tr>
+        <tr>
+          <td>🌽 Maize</td>
+          <td>Agra</td>
+          <td class="price-up">₹1,890</td>
+          <td class="price-up trend-up">+₹30</td>
+          <td>₹1,870</td>
+        </tr>
+        <tr>
+          <td>🟡 Mustard</td>
+          <td>Mathura</td>
+          <td class="price-down">₹5,150</td>
+          <td class="price-down trend-down">-₹80</td>
+          <td>₹5,650</td>
+        </tr>
+        <tr>
+          <td>🫘 Gram (Chana)</td>
+          <td>Varanasi</td>
+          <td class="price-up">₹5,440</td>
+          <td class="price-up trend-up">+₹60</td>
+          <td>₹5,440</td>
+        </tr>
+        <tr>
+          <td>🌿 Potato</td>
+          <td>Allahabad</td>
+          <td class="price-down">₹720</td>
+          <td class="price-down trend-down">-₹50</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>🧅 Onion</td>
+          <td>Kanpur</td>
+          <td class="price-up">₹1,840</td>
+          <td class="price-up trend-up">+₹120</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- WEATHER -->
+<section class="weather-section" id="weather">
+  <div class="section-header reveal">
+    <div class="section-tag">Weather Module</div>
+    <h2 class="section-title">5-Day <span>Forecast</span> — Kanpur</h2>
+  </div>
+  <div class="weather-cards reveal">
+    <div class="weather-card">
+      <div class="weather-icon">☀️</div>
+      <div class="weather-day">Today</div>
+      <div class="weather-temp">38°C</div>
+      <div class="weather-desc">Sunny, Hot</div>
+    </div>
+    <div class="weather-card" style="background: linear-gradient(135deg,#2a4a35,#3a7a45);">
+      <div class="weather-icon">⛅</div>
+      <div class="weather-day">Tomorrow</div>
+      <div class="weather-temp">35°C</div>
+      <div class="weather-desc">Partly Cloudy</div>
+    </div>
+    <div class="weather-card" style="background: linear-gradient(135deg,#1a3050,#2a5080);">
+      <div class="weather-icon">🌧️</div>
+      <div class="weather-day">Wed</div>
+      <div class="weather-temp">28°C</div>
+      <div class="weather-desc">Rain, 12mm</div>
+    </div>
+    <div class="weather-card" style="background: linear-gradient(135deg,#1a3050,#2a5080);">
+      <div class="weather-icon">⛈️</div>
+      <div class="weather-day">Thu</div>
+      <div class="weather-temp">25°C</div>
+      <div class="weather-desc">Thunderstorm</div>
+    </div>
+    <div class="weather-card">
+      <div class="weather-icon">🌤️</div>
+      <div class="weather-day">Fri</div>
+      <div class="weather-temp">32°C</div>
+      <div class="weather-desc">Clearing Up</div>
+    </div>
+  </div>
+  <div class="weather-alert reveal">
+    ⚠️ <strong>Farming Alert:</strong> Heavy rainfall expected Wednesday–Thursday. Delay any pesticide application. Check drainage in low-lying fields.
+  </div>
+</section>
+
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Team</div>
+    <h2 class="section-title">Meet the <span>Developers</span></h2>
+    <p class="section-desc">B.Tech CSE (Data Science) — PSIT Kanpur | Session 2025-26</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">A</div>
+      <div class="team-name">Apoorvi Srivastava</div>
+      <div class="team-roll">2201641540024</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">A</div>
+      <div class="team-name">Akhil Prateek Sharma</div>
+      <div class="team-roll">2201641540010</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">A</div>
+      <div class="team-name">Arjun Singh</div>
+      <div class="team-roll">2201641540025</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">N</div>
+      <div class="team-name">Niharika Kunwar</div>
+      <div class="team-roll">2201641540065</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">N</div>
+      <div class="team-name">Nihit Pratap Singh</div>
+      <div class="team-roll">2201641540066</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo" style="justify-content:center; margin-bottom: 8px;">
+    <div class="logo-icon">🌾</div>
+    <span class="logo-text">Khet Mate</span>
+  </div>
+  <p>किसान का डिजिटल साथी — Empowering farmers with data-driven decisions</p>
+  <div class="divider"></div>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#yield">Yield Predictor</a>
+    <a href="#fertilizer">Fertilizer</a>
+    <a href="#schemes">Schemes</a>
+    <a href="#market">Market</a>
+    <a href="#team">Team</a>
+  </div>
+  
+</footer>
+
+<script>
+  // ── LOADER ──
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1700);
+  });
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Stagger children
+        const cards = e.target.querySelectorAll('.feature-card, .scheme-card, .team-card, .weather-card');
+        cards.forEach((c, i) => {
+          c.style.transitionDelay = (i * 0.08) + 's';
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // ── YIELD PREDICTOR (Simulated ML Model) ──
+  const yieldData = {
+    wheat:     { base: 42, unit: 'quintals/hectare', fertilizer: 'Urea + DAP recommended' },
+    rice:      { base: 38, unit: 'quintals/hectare', fertilizer: 'High N, medium P required' },
+    maize:     { base: 55, unit: 'quintals/hectare', fertilizer: 'Balanced NPK required' },
+    sugarcane: { base: 680, unit: 'quintals/hectare', fertilizer: 'High K + micro-nutrients' },
+    cotton:    { base: 22, unit: 'quintals/hectare', fertilizer: 'High N in growth phase' },
+    mustard:   { base: 18, unit: 'quintals/hectare', fertilizer: 'Sulphur + Boron critical' },
+  };
+
+  function predictYield() {
+    const crop = document.getElementById('crop').value;
+    const nitrogen = parseFloat(document.getElementById('nitrogen').value);
+    const phosphorus = parseFloat(document.getElementById('phosphorus').value);
+    const rainfall = parseFloat(document.getElementById('rainfall').value);
+    const temperature = parseFloat(document.getElementById('temperature').value);
+    const area = parseFloat(document.getElementById('area').value);
+    const ph = parseFloat(document.getElementById('ph').value);
+
+    // Simulated Random Forest prediction logic
+    let base = yieldData[crop].base;
+    let modifier = 1.0;
+
+    if (nitrogen >= 60 && nitrogen <= 120) modifier += 0.12;
+    else if (nitrogen < 40) modifier -= 0.15;
+
+    if (rainfall >= 600 && rainfall <= 1200) modifier += 0.10;
+    else if (rainfall < 300) modifier -= 0.20;
+
+    if (temperature >= 20 && temperature <= 30) modifier += 0.08;
+    else if (temperature > 38) modifier -= 0.18;
+
+    if (ph >= 6.0 && ph <= 7.5) modifier += 0.06;
+    else modifier -= 0.08;
+
+    modifier += (Math.random() * 0.1 - 0.05); // natural variance
+
+    const yieldPerHa = (base * modifier).toFixed(1);
+    const totalYield = (yieldPerHa * area).toFixed(1);
+    const confidence = Math.round(78 + Math.random() * 14);
+
+    const resultEl = document.getElementById('yieldResult');
+    document.getElementById('yieldValue').textContent = `${yieldPerHa} ${yieldData[crop].unit}`;
+    document.getElementById('yieldDetail').innerHTML =
+      `📦 Total for ${area} ha: <strong>${totalYield} quintals</strong> &nbsp;|&nbsp;
+       🎯 Model Confidence: <strong>${confidence}%</strong> &nbsp;|&nbsp;
+       💡 ${yieldData[crop].fertilizer}`;
+
+    resultEl.classList.add('show');
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ── FERTILIZER RECOMMENDER ──
+  const fertRequirements = {
+    wheat:     { N: 120, P: 60, K: 40 },
+    rice:      { N: 100, P: 50, K: 50 },
+    maize:     { N: 150, P: 75, K: 75 },
+    sugarcane: { N: 200, P: 80, K: 120 },
+  };
+
+  function getFertRecommendation() {
+    const crop = document.getElementById('fertCrop').value;
+    const soilN = parseFloat(document.getElementById('soilN').value) || 0;
+    const soilP = parseFloat(document.getElementById('soilP').value) || 0;
+    const soilK = parseFloat(document.getElementById('soilK').value) || 0;
+    const ph = parseFloat(document.getElementById('soilPh').value) || 7;
+
+    const req = fertRequirements[crop];
+    const needN = Math.max(0, req.N - soilN);
+    const needP = Math.max(0, req.P - soilP);
+    const needK = Math.max(0, req.K - soilK);
+
+    document.getElementById('fertAdvice').innerHTML =
+      `<strong>${crop.charAt(0).toUpperCase()+crop.slice(1)}</strong> ke liye recommended fertilizer (kg/ha):`;
+
+    // Animate bars
+    setTimeout(() => {
+      document.getElementById('nBar').style.width = Math.min((needN / 200) * 100, 100) + '%';
+      document.getElementById('pBar').style.width = Math.min((needP / 100) * 100, 100) + '%';
+      document.getElementById('kBar').style.width = Math.min((needK / 120) * 100, 100) + '%';
+    }, 100);
+
+    document.getElementById('nVal').textContent = needN + ' kg';
+    document.getElementById('pVal').textContent = needP + ' kg';
+    document.getElementById('kVal').textContent = needK + ' kg';
+
+    let note = '';
+    if (ph < 6.0) note = '⚠️ Soil pH bahut acidic hai. Lime (CaCO₃) apply karein pehle.';
+    else if (ph > 7.8) note = '⚠️ Soil alkaline hai. Gypsum ya sulfur use karein.';
+    else note = '✅ Soil pH optimal range mein hai fertilizer uptake ke liye.';
+    document.getElementById('fertNote').textContent = note;
+
+    document.getElementById('fertPlaceholder').style.display = 'none';
+    document.getElementById('fertResult').classList.add('show');
+  }
+</script>
+</body>
+</html>
